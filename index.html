@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solución Reto 4 - Corporación Futura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .meta-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .meta-box h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .meta-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .meta-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+        .meta-box li:last-child {
+            border-bottom: none;
+        }
+
+        .meta-box strong {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: #3498db;
+            color: white;
+        }
+
+        thead th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ecf0f1;
+            transition: background 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody td {
+            padding: 15px;
+        }
+
+        .total-row {
+            background: #27ae60 !important;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .total-row:hover {
+            background: #229954 !important;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .red {
+            color: #e74c3c;
+        }
+
+        .green {
+            color: #27ae60;
+        }
+
+        .justification {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .justification h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .justification p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .chart-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 300px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 12%;
+        }
+
+        .bar-pair {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+            height: 250px;
+            margin-bottom: 10px;
+        }
+
+        .bar {
+            width: 30px;
+            background: linear-gradient(to top, #3498db, #5dade2);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .bar.adjusted {
+            background: linear-gradient(to top, #27ae60, #52be80);
+        }
+
+        .bar:hover {
+            transform: scale(1.05);
+        }
+
+        .bar-label {
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-color.original {
+            background: linear-gradient(to right, #3498db, #5dade2);
+        }
+
+        .legend-color.adjusted {
+            background: linear-gradient(to right, #27ae60, #52be80);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge.success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge.warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .badge.danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Solución Reto 4</h1>
+            <p>Corporación Futura - Plan de Optimización de Costos</p>
+        </header>
+
+        <div class="content">
+            <!-- Resumen Ejecutivo -->
+            <div class="section">
+                <h2>📊 Resumen Ejecutivo</h2>
+                <div class="meta-box">
+                    <h3>Objetivo del Reto</h3>
+                    <ul>
+                        <li><strong>Empresa:</strong> Corporación Futura (Software de Gestión)</li>
+                        <li><strong>Situación:</strong> Desaceleración del mercado</li>
+                        <li><strong>Meta:</strong> Reducir costos en <span class="highlight red">15%</span> sin afectar calidad del servicio</li>
+                        <li><strong>Ahorro Requerido:</strong> $17,250 USD</li>
+                        <li><strong>Presupuesto Total:</strong> $115,000 USD</li>
+                        <li><strong>Status:</strong> <span class="badge success">✓ META CUMPLIDA</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Reglas del Reto -->
+            <div class="section">
+                <h2>📋 Reglas Aplicadas</h2>
+                <div class="justification">
+                    <h4>✅ Restricciones Cumplidas</h4>
+                    <p><strong>1. Salarios:</strong> No reducir más del 5% para preservar la motivación del equipo.</p>
+                    <p><strong>2. Tecnología:</strong> No eliminar software ni tecnología, ya que son esenciales para el negocio.</p>
+                    <p><strong>3. Calidad:</strong> Mantener la satisfacción de los clientes sin comprometer el servicio.</p>
+                </div>
+            </div>
+
+            <!-- Gráfico de Barras -->
+            <div class="section">
+                <h2>📈 Comparativa Visual del Presupuesto</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color original"></div>
+                        <span>Presupuesto Original</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color adjusted"></div>
+                        <span>Presupuesto Optimizado</span>
+                    </div>
+                </div>
+                <div class="bar-chart">
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 225px;" title="$65,000"></div>
+                            <div class="bar adjusted" style="height: 216px;" title="$62,400"></div>
+                        </div>
+                        <div class="bar-label">Salarios</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 52px;" title="$15,000"></div>
+                            <div class="bar adjusted" style="height: 52px;" title="$15,000"></div>
+                        </div>
+                        <div class="bar-label">Tecnología</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 52px;" title="$15,000"></div>
+                            <div class="bar adjusted" style="height: 31px;" title="$9,000"></div>
+                        </div>
+                        <div class="bar-label">Marketing</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 35px;" title="$10,000"></div>
+                            <div class="bar adjusted" style="height: 32px;" title="$9,200"></div>
+                        </div>
+                        <div class="bar-label">Alquiler</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 24px;" title="$7,000"></div>
+                            <div class="bar adjusted" style="height: 5px;" title="$1,400"></div>
+                        </div>
+                        <div class="bar-label">Viajes</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-pair">
+                            <div class="bar" style="height: 10px;" title="$3,000"></div>
+                            <div class="bar adjusted" style="height: 3px;" title="$750"></div>
+                        </div>
+                        <div class="bar-label">Suministros</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Costos -->
+            <div class="section">
+                <h2>💰 Desglose Detallado del Presupuesto</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Partida / Categoría</th>
+                            <th>Presupuesto Original</th>
+                            <th>Recorte Propuesto</th>
+                            <th>Presupuesto Final</th>
+                            <th>% Reducción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Salarios y Nómina</strong></td>
+                            <td>$65,000</td>
+                            <td class="red">-$2,600</td>
+                            <td>$62,400</td>
+                            <td>4.0% <span class="badge success">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tecnología y Software</strong></td>
+                            <td>$15,000</td>
+                            <td class="green">$0</td>
+                            <td>$15,000</td>
+                            <td>0% <span class="badge success">PROTEGIDO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing y Publicidad</strong></td>
+                            <td>$15,000</td>
+                            <td class="red">-$6,000</td>
+                            <td>$9,000</td>
+                            <td>40.0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alquiler y Servicios</strong></td>
+                            <td>$10,000</td>
+                            <td class="red">-$800</td>
+                            <td>$9,200</td>
+                            <td>8.0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Viajes y Viáticos</strong></td>
+                            <td>$7,000</td>
+                            <td class="red">-$5,600</td>
+                            <td>$1,400</td>
+                            <td>80.0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Suministros de Oficina</strong></td>
+                            <td>$3,000</td>
+                            <td class="red">-$2,250</td>
+                            <td>$750</td>
+                            <td>75.0%</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>TOTAL</strong></td>
+                            <td><strong>$115,000</strong></td>
+                            <td><strong>-$17,250</strong></td>
+                            <td><strong>$97,750</strong></td>
+                            <td><strong>15.0%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Justificación Detallada -->
+            <div class="section">
+                <h2>🎓 Justificación Estratégica por Partida</h2>
+
+                <div class="justification">
+                    <h4>1. Salarios y Nómina (-4.0%) <span class="badge success">Cumple límite 5%</span></h4>
+                    <p><strong>Recorte:</strong> $2,600 | <strong>De:</strong> $65,000 → <strong>A:</strong> $62,400</p>
+                    <p><strong>Justificación:</strong> Se ajustan bonos variables y beneficios no contractuales (horas extra, incentivos de productividad) sin tocar los salarios base. Esto protege la motivación del equipo y evita rotación de personal clave en un momento crítico. Se mantiene por debajo del límite del 5% establecido en las reglas del reto.</p>
+                </div>
+
+                <div class="justification">
+                    <h4>2. Tecnología y Software (0%) <span class="badge success">INTOCABLE</span></h4>
+                    <p><strong>Recorte:</strong> $0 | <strong>Mantiene:</strong> $15,000</p>
+                    <p><strong>Justificación:</strong> La tecnología es el núcleo del negocio de Corporación Futura. Cualquier reducción en esta partida afectaría directamente la calidad del producto que vendemos (software de gestión), comprometiendo la satisfacción del cliente y violando las reglas del reto. Se mantiene 100% del presupuesto para garantizar estabilidad, actualizaciones y soporte técnico.</p>
+                </div>
+
+                <div class="justification">
+                    <h4>3. Marketing y Publicidad (-40%)</h4>
+                    <p><strong>Recorte:</strong> $6,000 | <strong>De:</strong> $15,000 → <strong>A:</strong> $9,000</p>
+                    <p><strong>Justificación:</strong> Se elimina publicidad tradicional costosa (ferias comerciales, anuncios impresos, eventos presenciales). En contexto de desaceleración, la prioridad es retener clientes actuales más que adquirir nuevos. Se migra a estrategias digitales de bajo costo: marketing de contenidos, SEO, email marketing y redes sociales. El ROI de estas estrategias es medible y más eficiente.</p>
+                </div>
+
+                <div class="justification">
+                    <h4>4. Viajes y Viáticos (-80%) <span class="badge warning">Recorte Agresivo</span></h4>
+                    <p><strong>Recorte:</strong> $5,600 | <strong>De:</strong> $7,000 → <strong>A:</strong> $1,400</p>
+                    <p><strong>Justificación:</strong> La venta de software no requiere presencia física constante. Se sustituyen visitas a clientes por videollamadas, demostraciones virtuales y webinars. Solo se mantiene presupuesto para viajes críticos (cierre de contratos grandes). Esta medida aprovecha la infraestructura digital actual y reduce costos sin afectar la capacidad de venta.</p>
+                </div>
+
+                <div class="justification">
+                    <h4>5. Suministros de Oficina (-75%)</h4>
+                    <p><strong>Recorte:</strong> $2,250 | <strong>De:</strong> $3,000 → <strong>A:</strong> $750</p>
+                    <p><strong>Justificación:</strong> Implementación de política "Cero Papel" mediante digitalización total de procesos administrativos: contratos electrónicos, facturas digitales, gestión documental en la nube. Se eliminan gastos en papelería, tóner, y otros consumibles. El presupuesto residual ($750) se reserva para insumos críticos no sustituibles.</p>
+                </div>
+
+                <div class="justification">
+                    <h4>6. Alquiler y Servicios (-8%)</h4>
+                    <p><strong>Recorte:</strong> $800 | <strong>De:</strong> $10,000 → <strong>A:</strong> $9,200</p>
+                    <p><strong>Justificación:</strong> Renegociación de contratos con proveedores de servicios (limpieza, seguridad, mantenimiento) por menor uso de oficinas debido al modelo de trabajo híbrido. Se optimizan espacios y horarios de servicios sin afectar la operación básica. Adicionalmente, se implementan medidas de ahorro energético.</p>
+                </div>
+            </div>
+
+            <!-- Análisis de Impacto -->
+            <div class="section">
+                <h2>🎯 Análisis de Impacto</h2>
+                <div class="meta-box">
+                    <h3>Beneficios de la Estrategia</h3>
+                    <ul>
+                        <li><strong>✅ Calidad Preservada:</strong> Al mantener intacta la partida de tecnología, el producto no sufre degradación.</li>
+                        <li><strong>✅ Equipo Motivado:</strong> Recorte salarial mínimo (4%) minimiza el riesgo de fuga de talento.</li>
+                        <li><strong>✅ Eficiencia Operativa:</strong> La digitalización y trabajo remoto aumentan la productividad.</li>
+                        <li><strong>✅ Sostenibilidad:</strong> Los recortes son principalmente en gastos variables, permitiendo escalabilidad futura.</li>
+                        <li><strong>✅ Satisfacción del Cliente:</strong> No se afectan áreas críticas de soporte o desarrollo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Recomendaciones -->
+            <div class="section">
+                <h2>💡 Recomendaciones de Implementación</h2>
+                <div class="justification">
+                    <h4>Plan de Acción (90 días)</h4>
+                    <p><strong>Mes 1:</strong> Comunicación transparente con el equipo sobre la situación y medidas. Renegociación de contratos con proveedores de servicios y marketing.</p>
+                    <p><strong>Mes 2:</strong> Implementación de herramientas de videoconferencia y demos virtuales. Capacitación al equipo de ventas en estrategias digitales. Lanzamiento de política "Cero Papel".</p>
+                    <p><strong>Mes 3:</strong> Monitoreo de KPIs (tasa de retención de clientes, satisfacción, productividad del equipo). Ajustes finos según resultados. Evaluación de posibilidad de revertir algunos recortes si la situación mejora.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📄 Documento generado para el <strong>Reto 4: Corporación Futura</strong></p>
+            <p>Estrategia de Optimización de Costos | Meta Cumplida: -$17,250 (15%)</p>
+            <p>© 2026 - Análisis Financiero Estratégico</p>
+        </footer>
+    </div>
+</body>
+</html>
